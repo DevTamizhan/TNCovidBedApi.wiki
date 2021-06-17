@@ -7,12 +7,17 @@ The root namespace that enables to the access of API calls. This allows you to f
 ### ApiService
 The service class to access all the operations both on District API and Bed Detail API of TN government.
 
-#### Event
+#### Constructor
+| S.No | Signature |
+| ---- | --------- |
+| 1 | ApiService() |
+
+#### Events
 | S.No | Name | Description |
 | ---- | ---- | ----------- |
 | 1 | APIExecuted | Event triggered when an API completed its download operation and successfully parsed. |
 
-#### Field
+#### Fields
 | S.No | Name | Description | Return Type |
 | ---- | ---- | ----------- | ----------- |
 | 1 | AllFacilityType | The enum flag of all the facility type (CHO, CHC, CCC, ICCC) | TNCovidBedApi.Models.FacilityType |
@@ -20,25 +25,91 @@ The service class to access all the operations both on District API and Bed Deta
 #### Methods
 | S.No | Name | Description | Return Type |
 | ---- | ---- | -------------- | ----------- |
-| 1 | GetAllDistrictsAsync() | Downloads the contents from District API asynchronously | System.Threading.Tasks.Task&lt;RootDistrict&gt; |
-| 2 | GetBedDetailsAsync(RequestHeader header) | Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader | System.Threading.Tasks.Task&lt;RootBed&gt; |
-| 3 | GetBedDetailsAsync(RequestHeader header, BedStatus oxygenBedAvailable, BedStatus ICUAvailable, BedStatus normalBedAvailable) | Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader and also filters hospitals based on bed availability | System.Threading.Tasks.Task&lt;RootBed&gt; |
-| 4 | GetAllDistrictsCache() | Gets all the district objects from the cached data | System.Collection.ObjectModel.ReadOnlyCollection&lt;District&gt; |
-| 5 | GetBedDetailsCache() | Gets all the bed detail of each hospital from the cached data. May or may not contain all hospitals | System.Collection.ObjectModel.ReadOnlyCollection&lt;Hospital&gt; |
-| 6 | GetBedDetailsCache(RequestHeader header) | Gets all the bed detail of each hospital from the cached data that matches the Request header. May or may not contain all possible hospitals | System.Collection.ObjectModel.ReadOnlyCollection&lt;Hospital&gt; |
-| 7 | GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability) | Gets all the bed detail of each hospital from the cached data that matches the Request header as well as with the bed status. May or may not contain all possible hospitals | System.Collection.ObjectModel.ReadOnlyCollection&lt;Hospital&gt; |
-| 8 | FindHospitalsNearby(PointF location, float distance) | Gets all the district objects from the cached data that are nearby a location. May or may not contain all possible hospitals | System.Collection.ObjectModel.ReadOnlyCollection&lt;Hospital&gt; |
-| 9 | GetLogData() | Returns the read only file stream of the log data | System.IO.FileStream |
+| 1 | GetAllDistrictsAsync() | Downloads the contents from District API asynchronously | Task&lt;RootDistrict&gt; |
+| 2 | GetBedDetailsAsync(RequestHeader header) | Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader | Task&lt;RootBed&gt; |
+| 3 | GetBedDetailsAsync(RequestHeader header, BedStatus oxygenBedAvailable, BedStatus ICUAvailable, BedStatus normalBedAvailable) | Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader and also filters hospitals based on bed availability | Task&lt;RootBed&gt; |
+| 4 | GetAllDistrictsCache() | Gets all the district objects from the cached data | ReadOnlyCollection&lt;District&gt; |
+| 5 | GetBedDetailsCache() | Gets all the bed detail of each hospital from the cached data. May or may not contain all hospitals | ReadOnlyCollection&lt;Hospital&gt; |
+| 6 | GetBedDetailsCache(RequestHeader header) | Gets all the bed detail of each hospital from the cached data that matches the Request header. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
+| 7 | GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability) | Gets all the bed detail of each hospital from the cached data that matches the Request header as well as with the bed status. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
+| 8 | FindHospitalsNearby(PointF location, float distance) | Gets all the district objects from the cached data that are nearby a location. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
+| 9 | GetLogData() | Returns the read only file stream of the log data | FileStream |
 
-#### Property
+#### Properties
+| S.No | Name | Description | Return Type |
+| ---- | ---- | ----------- | ----------- |
+| 1 | AllDistricts | List of all districts as DistrictEnum | List&lt;DistrictEnum&gt; |
 
+***
 
 ### ApiExecutedEventArgs
+Event argument when API is executed. Contains result of API and type of root API result that is being returned.
+
+#### Constructor
+| S.No | Signature |
+| ---- | --------- |
+| 1 | ApiExecutedEventArgs(IRootResult result, System.Type resultType) |
+
+#### Properties
+| S.No | Name | Description | Return Type |
+| ---- | ---- | ----------- | ----------- |
+| 1 | APIResult | The recieved object after parsing the downloaded data from API | IRootResult |
+| 2 | APIResultType | The type of API that is downloaded | Type |
+
+*** 
 
 ### RequestHeader
+The Request header to filter the hospitals fetched from the hospital API
 
-## Exception
+#### Methods
+| S.No | Name | Description | Return Type |
+| ---- | ---- | -------------- | ----------- |
+| 1 | Equals(object obj) | Compares the equality of current RequestHeader with another object | bool |
+| 2 | GetHashCode() | Gets the hashcode of current RequestHeader | int |
+| 3 | ToJSONString() | Gets the JSON representation of RequestHeader object | string | 
+| 4 | ToString() | Gets the JSON representation of RequestHeader object | string | 
+
+#### Properties
+| S.No | Name | Description | Return Type |
+| ---- | ---- | ----------- | ----------- |
+| 1 | DistrictsIDs | List of district ids on which the hospital need to be searched | List&lt;string&gt; |
+| 2 | FacilityTypes | Corona hospital facility type that need to be searched | List&lt;string&gt; |
+| 3 | IsGovernmentHospital | Set true to fetch government hospitals or else false | bool |
+| 4 | IsPrivateHospital | Set true to fetch private hospitals or else false | bool |
+| 5 | PageLimit | Number of items in a page | ulong |
+| 6 | SearchString | The search string to search for any hospital | string |
+| 7 | SortValue | Sort Value to sort the result.Use HospitalSortValue to set sort value | string |
+
+#### Static Methods
+| S.No | Name | Description | Return Type |
+| ---- | ---- | -------------- | ----------- |
+| 1 | CreateRequestHeader(List&lt;DistrictEnum&gt; districts) | Creates the RequestHeader that fetches all the hospitals with the specified districts | RequestHeader |
+| 2 | CreateRequestHeader(string searchString, List&lt;DistrictEnum&gt; districts) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the search string to match hospital | RequestHeader |
+| 3 | CreateRequestHeader(List&lt;DistrictEnum&gt; districts, FacilityType type, bool isGovernmentHospital, bool isPrivateHospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital | RequestHeader |
+| 4 | CreateRequestHeader(List&lt;DistrictEnum&gt; districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital and sortring order of the result received | RequestHeader |
+| 5 | CreateRequestHeader(string searchString, List&lt;DistrictEnum&gt; districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts, with matching the search string and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital and sortring order of the result received | RequestHeader |
+
+***
+
+## Exceptions
 
 ### DataDownloadException
+Common exception for all network related exceptions while interacting with API
+
+#### Constructor
+| S.No | Signature |
+| ---- | --------- |
+| 1 | DataDownloadException() |
+| 2 | DataDownloadException(string message) |
+| 3 | DataDownloadException(string message, Exception e) |
+
+***
 
 ### NoCacheException
+Exception thrown when cache is empty or null
+#### Constructor
+| S.No | Signature |
+| ---- | --------- |
+| 1 | NoCacheException() |
+| 2 | NoCacheException(string message) |
+| 3 | NoCacheException(string message, Exception innerException) |
