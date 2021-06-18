@@ -45,7 +45,7 @@ System.Collections.Generic.List&lt;[DistrictEnum](https://github.com/DevTamizhan
 ***
 
 ### Methods
-### GetAllDistrictsAsync()
+#### GetAllDistrictsAsync()
 Downloads the contents from District API asynchronously
 
     public Task<RootDistrict> GetAllDistrictsAsync()
@@ -89,7 +89,7 @@ Download the data based on RequestHeader object
 
     var rootBed = await service.GetBedDetailsAsync(header);
 
-### GetBedDetailsAsync(RequestHeader header, BedStatus oxygenBedAvailable, BedStatus ICUAvailable, BedStatus normalBedAvailable)
+#### GetBedDetailsAsync(RequestHeader header, BedStatus oxygenBedAvailable, BedStatus ICUAvailable, BedStatus normalBedAvailable)
 Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader and also filters hospitals based on bed availability
 
     public Task<RootBed> GetBedDetailsAsync(RequestHeader header, BedStatus oxygenBedAvailable, BedStatus ICUAvailable, BedStatus normalBedAvailable)
@@ -125,7 +125,7 @@ Task&lt;[TNCovidBedApi.Models.RootBed](https://github.com/DevTamizhan/TNCovidBed
 Try to avoid usage of BedStatus.NotAvailable when you are just needed hospitals of a specific type like all hospitals where ICU ward is available. Use BedStatus.Anything for other two type of beds
 
 
-### GetAllDistrictsCache()
+#### GetAllDistrictsCache()
 Gets all the district objects from the cached data
 
     public ReadOnlyCollection<District> GetAllDistrictsCache()
@@ -143,7 +143,7 @@ System.Collections.Generic.ReadOnlyCollection&lt;District&gt;
     var districtCache = service.GetAllDistrictsCache();
 
 
-### GetBedDetailsCache()
+#### GetBedDetailsCache()
 Gets all the bed detail of each hospital from the cached data. May or may not contain all hospitals
 
     public ReadOnlyCollection<Hospital> GetBedDetailsCache()
@@ -160,7 +160,7 @@ System.Collections.Generic.ReadOnlyCollection&lt;Hospital&gt;
 
     var hospitalCache = service.GetBedDetailsCache();
 
-### GetBedDetailsCache(RequestHeader header)
+#### GetBedDetailsCache(RequestHeader header)
 Gets all the bed detail of each hospital from the cached data that matches the Request header. May or may not contain all possible hospitals
 
     public ReadOnlyCollection<Hospital> GetBedDetailsCache(RequestHeader header)
@@ -183,7 +183,7 @@ System.Collections.Generic.ReadOnlyCollection&lt;Hospital&gt;
 
     var hospitalCache = service.GetBedDetailsCache(header);
 
-### GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability)
+#### GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability)
 Gets all the bed detail of each hospital from the cached data that matches the Request header as well as with the bed status. May or may not contain all possible hospitals
 
     public ReadOnlyCollection<Hospital> GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability)
@@ -206,7 +206,7 @@ System.Collections.Generic.ReadOnlyCollection&lt;Hospital&gt;
 
     var hospitalCache = service.GetBedDetailsCache(header, BedStatus.Anything, BedStatus.Anything, BedStatus.Anything);
 
-### FindHospitalsNearby(PointF location, float distance)
+#### FindHospitalsNearby(PointF location, float distance)
 Gets all the district objects from the cached data that are nearby a location. May or may not contain all possible hospitals
 
     public ReadOnlyCollection<Hospital> FindHospitalsNearby(System.Drawaing.PointF location, float distance)
@@ -227,7 +227,7 @@ System.Collections.Generic.ReadOnlyCollection&lt;Hospital&gt;
 
     var filteredData = service.FindHospitalsNearby(new PointF(9.5346733f,78.2002505f), 12f);
 
-### GetLogData()
+#### GetLogData()
 Returns the read only file stream of the log data
 
     public FileStream GetLogData()
