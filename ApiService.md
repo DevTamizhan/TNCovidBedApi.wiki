@@ -45,7 +45,7 @@ System.Collections.Generic.List&lt;[DistrictEnum](https://github.com/DevTamizhan
 ***
 
 ### Methods
-#### GetAllDistrictsAsync()
+### GetAllDistrictsAsync()
 Downloads the contents from District API asynchronously
 
     public Task<RootDistrict> GetAllDistrictsAsync()
