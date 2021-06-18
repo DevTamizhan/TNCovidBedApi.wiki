@@ -24,7 +24,7 @@ The request need to fetch private hospitals or not. Set true to fetch while crea
     public bool IsPrivateHospital{get; }
 
 #### PageLimit
-The maximum number of hospitals that need to be fetched. This value is set automatically. See the Default RequestHeader values.
+The maximum number of hospitals that need to be fetched. This value is set automatically. See the [Default RequestHeader values](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#default-values).
 
     public ulong PageLimit{get; }
 
@@ -53,7 +53,7 @@ Each property has its own default value and that is used when we don't specify a
 
 
 ### Static Methods
-#### CreateRequestHeader(List<DistrictEnum> districts)
+#### CreateRequestHeader(List&lt;DistrictEnum&gt; districts)
 Creates the RequestHeader that fetches all the hospitals with the specified districts and marks others with their default values.
 
     public static RequestHeader CreateRequestHeader(List<DistrictEnum> districts)
@@ -75,7 +75,7 @@ TNCovidBedService.RequestHeader
     List<DistrictEnum> districts = new List<DistrictEnum>(){DistrictEnum.Ariyalur, DistrictEnum.Chengalpattu};
     RequestHeader header = RequestHeader.CreateRequestHeader(districts);
 
-#### CreateRequestHeader(string searchString, List<DistrictEnum> districts)	
+#### CreateRequestHeader(string searchString, List&lt;DistrictEnum&gt; districts)	
 Creates the RequestHeader that fetches all the hospitals with the specified districts and the search string to match hospital
     
     public static RequestHeader CreateRequestHeader(string searchString, List<DistrictEnum> districts)	
@@ -97,7 +97,7 @@ TNCovidBedService.RequestHeader
     List<DistrictEnum> districts = new List<DistrictEnum>(){DistrictEnum.Ariyalur, DistrictEnum.Chengalpattu};
     RequestHeader header = RequestHeader.CreateRequestHeader("Stanley",districts);
 
-#### CreateRequestHeader(List<DistrictEnum> districts, FacilityType type, bool isGovernmentHospital, bool isPrivateHospital)
+#### CreateRequestHeader(List&lt;DistrictEnum&gt; districts, FacilityType type, bool isGovernmentHospital, bool isPrivateHospital)
 Creates the RequestHeader that fetches all the hospitals with the specified districts and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital
 
     public static RequestHeader CreateRequestHeader(List<DistrictEnum> districts, FacilityType type, bool isGovernmentHospital = true, bool isPrivateHospital = true)
@@ -122,7 +122,7 @@ TNCovidBedService.RequestHeader
         Creates the RequestHeader that fetches the specified hospital in 2 districts and that hospital need to be government owned as well as it can be either of CHC, CHO, CCC or ICCC type
     */
 
-#### CreateRequestHeader(List<DistrictEnum> districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital)
+#### CreateRequestHeader(List&lt;DistrictEnum&gt; districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital)
 Creates the RequestHeader that fetches all the hospitals with the specified districts and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital and sortring order of the result received
 
     public static RequestHeader CreateRequestHeader(List<DistrictEnum> districts, FacilityType type, HospitalSortValue sortValue = HospitalSortValue.Alphabetically, bool isGovernmentHospital = true, bool isPrivateHospital = true)
@@ -148,7 +148,7 @@ TNCovidBedService.RequestHeader
         Then this sorts the hospitals based on ICU beds availability.
     */
 
-#### CreateRequestHeader(string searchString, List<DistrictEnum> districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital)
+#### CreateRequestHeader(string searchString, List&lt;DistrictEnum&gt; districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital)
 Creates the RequestHeader that fetches all the hospitals with the specified districts, with matching the search string and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital and sortring order of the result received	
 
 public static RequestHeader CreateRequestHeader(string searchString, List<DistrictEnum> districts, FacilityType type, HospitalSortValue sortValue = HospitalSortValue.Alphabetically, bool isGovernmentHospital = true, bool isPrivateHospital = true)
