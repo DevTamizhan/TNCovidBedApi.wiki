@@ -10,35 +10,35 @@ The service class to access all the operations both on District API and Bed Deta
 #### Constructor
 | S.No | Signature |
 | ---- | --------- |
-| 1 | ApiService() |
+| 1 | [ApiService()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#apiservice-1) |
 
 #### Events
 | S.No | Name | Description |
 | ---- | ---- | ----------- |
-| 1 | APIExecuted | Event triggered when an API completed its download operation and successfully parsed. |
+| 1 | [APIExecuted](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#apiexecuted) | Event triggered when an API completed its download operation and successfully parsed. |
 
 #### Fields
 | S.No | Name | Description | Return Type |
 | ---- | ---- | ----------- | ----------- |
-| 1 | AllFacilityType | The enum flag of all the facility type (CHO, CHC, CCC, ICCC) | TNCovidBedApi.Models.FacilityType |
+| 1 | [AllFacilityType](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#allfacilitytype) | The enum flag of all the facility type (CHO, CHC, CCC, ICCC) | TNCovidBedApi.Models.FacilityType |
 
 #### Methods
 | S.No | Name | Description | Return Type |
 | ---- | ---- | -------------- | ----------- |
-| 1 | GetAllDistrictsAsync() | Downloads the contents from District API asynchronously | Task&lt;RootDistrict&gt; |
-| 2 | GetBedDetailsAsync(RequestHeader header) | Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader | Task&lt;RootBed&gt; |
-| 3 | GetBedDetailsAsync(RequestHeader header, BedStatus oxygenBedAvailable, BedStatus ICUAvailable, BedStatus normalBedAvailable) | Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader and also filters hospitals based on bed availability | Task&lt;RootBed&gt; |
-| 4 | GetAllDistrictsCache() | Gets all the district objects from the cached data | ReadOnlyCollection&lt;District&gt; |
-| 5 | GetBedDetailsCache() | Gets all the bed detail of each hospital from the cached data. May or may not contain all hospitals | ReadOnlyCollection&lt;Hospital&gt; |
-| 6 | GetBedDetailsCache(RequestHeader header) | Gets all the bed detail of each hospital from the cached data that matches the Request header. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
-| 7 | GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability) | Gets all the bed detail of each hospital from the cached data that matches the Request header as well as with the bed status. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
-| 8 | FindHospitalsNearby(PointF location, float distance) | Gets all the district objects from the cached data that are nearby a location. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
-| 9 | GetLogData() | Returns the read only file stream of the log data | FileStream |
+| 1 | [GetAllDistrictsAsync()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getalldistrictsasync) | Downloads the contents from District API asynchronously | Task&lt;RootDistrict&gt; |
+| 2 | [GetBedDetailsAsync(RequestHeader header)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailsasyncrequestheader-header) | Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader | Task&lt;RootBed&gt; |
+| 3 | [GetBedDetailsAsync(RequestHeader header, BedStatus oxygenBedAvailable, BedStatus ICUAvailable, BedStatus normalBedAvailable)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailsasyncrequestheader-header-bedstatus-oxygenbedavailable-bedstatus-icuavailable-bedstatus-normalbedavailable) | Downloads the contents from Hospital Bed details API asynchronously with the filters in RequestHeader and also filters hospitals based on bed availability | Task&lt;RootBed&gt; |
+| 4 | [GetAllDistrictsCache()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getalldistrictscache) | Gets all the district objects from the cached data | ReadOnlyCollection&lt;District&gt; |
+| 5 | [GetBedDetailsCache()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailscache) | Gets all the bed detail of each hospital from the cached data. May or may not contain all hospitals | ReadOnlyCollection&lt;Hospital&gt; |
+| 6 | [GetBedDetailsCache(RequestHeader header)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailscacherequestheader-header) | Gets all the bed detail of each hospital from the cached data that matches the Request header. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
+| 7 | [GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailscacherequestheader-header-bedstatus-o2availability-bedstatus-icuavailability-bedstatus-normalbedavailability) | Gets all the bed detail of each hospital from the cached data that matches the Request header as well as with the bed status. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
+| 8 | [FindHospitalsNearby(PointF location, float distance)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#findhospitalsnearbypointf-location-float-distance) | Gets all the district objects from the cached data that are nearby a location. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
+| 9 | [GetLogData()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getlogdata) | Returns the read only file stream of the log data | FileStream |
 
 #### Properties
 | S.No | Name | Description | Return Type |
 | ---- | ---- | ----------- | ----------- |
-| 1 | AllDistricts | List of all districts as DistrictEnum | List&lt;DistrictEnum&gt; |
+| 1 | [AllDistricts](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#alldistricts) | List of all districts as DistrictEnum | List&lt;DistrictEnum&gt; |
 
 ***
 
