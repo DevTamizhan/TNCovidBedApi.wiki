@@ -18,7 +18,7 @@ Event is triggered when an API data is downloaded, parsed and successfully updat
 
 **Event Handler method signature**
 
-    private void OnAPIExecuted(TNCovidBedApi.Models.IRootResult sender, TNCovidBedApi.ApiExecutedEventArgs e)
+    private void OnAPIExecuted(object sender, TNCovidBedApi.ApiExecutedEventArgs e)
 
 ### Fields
 #### AllFacilityType
