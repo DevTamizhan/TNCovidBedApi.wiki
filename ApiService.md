@@ -211,6 +211,8 @@ Gets all the district objects from the cached data that are nearby a location. M
 
     public ReadOnlyCollection<Hospital> FindHospitalsNearby(System.Drawaing.PointF location, float distance)
 
+Distance is considered as kilometers
+
 **Return Type**
 
 System.Collections.Generic.ReadOnlyCollection&lt;Hospital&gt;
