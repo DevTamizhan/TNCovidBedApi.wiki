@@ -48,13 +48,13 @@ Event argument when API is executed. Contains result of API and type of root API
 #### Constructor
 | S.No | Signature |
 | ---- | --------- |
-| 1 | ApiExecutedEventArgs(IRootResult result, System.Type resultType) |
+| 1 | [ApiExecutedEventArgs(IRootResult result, System.Type resultType)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiExecutedEventArgs#apiexecutedeventargstncovidbedapimodelsirootresult-result-systemtype-resulttype) |
 
 #### Properties
 | S.No | Name | Description | Return Type |
 | ---- | ---- | ----------- | ----------- |
-| 1 | APIResult | The recieved object after parsing the downloaded data from API | IRootResult |
-| 2 | APIResultType | The type of API that is downloaded | Type |
+| 1 | [APIResult](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiExecutedEventArgs#apiresult) | The recieved object after parsing the downloaded data from API | IRootResult |
+| 2 | [APIResultType](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiExecutedEventArgs#apiresulttype) | The type of API that is downloaded | Type |
 
 *** 
 
@@ -72,22 +72,22 @@ The Request header to filter the hospitals fetched from the hospital API
 #### Properties
 | S.No | Name | Description | Return Type |
 | ---- | ---- | ----------- | ----------- |
-| 1 | DistrictsIDs | List of district ids on which the hospital need to be searched | List&lt;string&gt; |
-| 2 | FacilityTypes | Corona hospital facility type that need to be searched | List&lt;string&gt; |
-| 3 | IsGovernmentHospital | Set true to fetch government hospitals or else false | bool |
-| 4 | IsPrivateHospital | Set true to fetch private hospitals or else false | bool |
-| 5 | PageLimit | Number of items in a page | ulong |
-| 6 | SearchString | The search string to search for any hospital | string |
-| 7 | SortValue | Sort Value to sort the result.Use HospitalSortValue to set sort value | string |
+| 1 | [DistrictsIDs](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#districtsids) | List of district ids on which the hospital need to be searched | List&lt;string&gt; |
+| 2 | [FacilityTypes](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#facilitytypes) | Corona hospital facility type that need to be searched | List&lt;string&gt; |
+| 3 | [IsGovernmentHospital](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#isgovernmenthospital) | Set true to fetch government hospitals or else false | bool |
+| 4 | [IsPrivateHospital](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#isprivatehospital) | Set true to fetch private hospitals or else false | bool |
+| 5 | [PageLimit](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#pagelimit) | Number of items in a page | ulong |
+| 6 | [SearchString](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#searchstring) | The search string to search for any hospital | string |
+| 7 | [SortValue](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#sortvalue) | Sort Value to sort the result.Use HospitalSortValue to set sort value | string |
 
 #### Static Methods
 | S.No | Name | Description | Return Type |
 | ---- | ---- | -------------- | ----------- |
-| 1 | CreateRequestHeader(List&lt;DistrictEnum&gt; districts) | Creates the RequestHeader that fetches all the hospitals with the specified districts | RequestHeader |
-| 2 | CreateRequestHeader(string searchString, List&lt;DistrictEnum&gt; districts) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the search string to match hospital | RequestHeader |
-| 3 | CreateRequestHeader(List&lt;DistrictEnum&gt; districts, FacilityType type, bool isGovernmentHospital, bool isPrivateHospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital | RequestHeader |
-| 4 | CreateRequestHeader(List&lt;DistrictEnum&gt; districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital and sortring order of the result received | RequestHeader |
-| 5 | CreateRequestHeader(string searchString, List&lt;DistrictEnum&gt; districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts, with matching the search string and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital and sortring order of the result received | RequestHeader |
+| 1 | [CreateRequestHeader(List&lt;DistrictEnum&gt; districts)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#createrequestheaderlistdistrictenum-districts) | Creates the RequestHeader that fetches all the hospitals with the specified districts | RequestHeader |
+| 2 | [CreateRequestHeader(string searchString, List&lt;DistrictEnum&gt; districts)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#createrequestheaderstring-searchstring-listdistrictenum-districts) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the search string to match hospital | RequestHeader |
+| 3 | [CreateRequestHeader(List&lt;DistrictEnum&gt; districts, FacilityType type, bool isGovernmentHospital, bool isPrivateHospital)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#createrequestheaderlistdistrictenum-districts-facilitytype-type-bool-isgovernmenthospital-bool-isprivatehospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital | RequestHeader |
+| 4 | [CreateRequestHeader(List&lt;DistrictEnum&gt; districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#createrequestheaderlistdistrictenum-districts-facilitytype-type-hospitalsortvalue-sortvalue-bool-isgovernmenthospital-bool-isprivatehospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital and sortring order of the result received | RequestHeader |
+| 5 | [CreateRequestHeader(string searchString, List&lt;DistrictEnum&gt; districts, FacilityType type, HospitalSortValue sortValue, bool isGovernmentHospital, bool isPrivateHospital)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/RequestHeader#createrequestheaderstring-searchstring-listdistrictenum-districts-facilitytype-type-hospitalsortvalue-sortvalue-bool-isgovernmenthospital-bool-isprivatehospital) | Creates the RequestHeader that fetches all the hospitals with the specified districts, with matching the search string and the specific facility type (CHC, CHO, CCC, ICCC) with the filter of government and private hospital and sortring order of the result received | RequestHeader |
 
 ***
 
