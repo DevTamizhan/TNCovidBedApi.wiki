@@ -2,6 +2,10 @@
 
 The Request header to filter the hospitals fetched from the hospital API
 
+**NOTE**
+
+**ALWAYS FETCH ALL DISTRICT DETAILS FIRST BEFORE CREATING RequestHeader. RequestHeader WORKS ONLY ON CACHED DISTRICT DETAILS**
+
 ### Properties
 #### DistrictsIDs
 Contains the List of district IDs whose hospital details are need to be fetched
@@ -58,8 +62,6 @@ Creates the RequestHeader that fetches all the hospitals with the specified dist
 
     public static RequestHeader CreateRequestHeader(List<DistrictEnum> districts)
 
-NOTE
-The district IDs were fetched from the cache data and it is not mandatory to update cache separately. If the cache is empty, it will be updated first and then the request header is created.
 
 **Return Type**
 
@@ -68,6 +70,7 @@ TNCovidBedService.RequestHeader
 **Exceptions Thrown**
 1. [System.Text.Json.JsonException](https://docs.microsoft.com/en-us/dotnet/api/system.text.json.jsonexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
 2. [System.NotSupportedException](https://docs.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
+3. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when district cache is empty
 
 
 **Example**
@@ -80,8 +83,7 @@ Creates the RequestHeader that fetches all the hospitals with the specified dist
     
     public static RequestHeader CreateRequestHeader(string searchString, List<DistrictEnum> districts)	
 
-NOTE
-The district IDs were fetched from the cache data and it is not mandatory to update cache separately. If the cache is empty, it will be updated first and then the request header is created.
+
 
 **Return Type**
 
@@ -90,6 +92,7 @@ TNCovidBedService.RequestHeader
 **Exceptions Thrown**
 1. [System.Text.Json.JsonException](https://docs.microsoft.com/en-us/dotnet/api/system.text.json.jsonexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
 2. [System.NotSupportedException](https://docs.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
+3. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when district cache is empty
 
 
 **Example**
@@ -102,8 +105,7 @@ Creates the RequestHeader that fetches all the hospitals with the specified dist
 
     public static RequestHeader CreateRequestHeader(List<DistrictEnum> districts, FacilityType type, bool isGovernmentHospital = true, bool isPrivateHospital = true)
 
-NOTE
-The district IDs were fetched from the cache data and it is not mandatory to update cache separately. If the cache is empty, it will be updated first and then the request header is created.
+
 
 **Return Type**
 
@@ -112,6 +114,7 @@ TNCovidBedService.RequestHeader
 **Exceptions Thrown**
 1. [System.Text.Json.JsonException](https://docs.microsoft.com/en-us/dotnet/api/system.text.json.jsonexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
 2. [System.NotSupportedException](https://docs.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
+3. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when district cache is empty
 
 
 **Example**
@@ -127,8 +130,7 @@ Creates the RequestHeader that fetches all the hospitals with the specified dist
 
     public static RequestHeader CreateRequestHeader(List<DistrictEnum> districts, FacilityType type, HospitalSortValue sortValue = HospitalSortValue.Alphabetically, bool isGovernmentHospital = true, bool isPrivateHospital = true)
 
-NOTE
-The district IDs were fetched from the cache data and it is not mandatory to update cache separately. If the cache is empty, it will be updated first and then the request header is created.
+
 
 **Return Type**
 
@@ -137,6 +139,7 @@ TNCovidBedService.RequestHeader
 **Exceptions Thrown**
 1. [System.Text.Json.JsonException](https://docs.microsoft.com/en-us/dotnet/api/system.text.json.jsonexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
 2. [System.NotSupportedException](https://docs.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
+3. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when district cache is empty
 
 
 **Example**
@@ -153,8 +156,7 @@ Creates the RequestHeader that fetches all the hospitals with the specified dist
 
 public static RequestHeader CreateRequestHeader(string searchString, List<DistrictEnum> districts, FacilityType type, HospitalSortValue sortValue = HospitalSortValue.Alphabetically, bool isGovernmentHospital = true, bool isPrivateHospital = true)
 
-NOTE
-The district IDs were fetched from the cache data and it is not mandatory to update cache separately. If the cache is empty, it will be updated first and then the request header is created.
+
 
 **Return Type**
 
@@ -163,6 +165,7 @@ TNCovidBedService.RequestHeader
 **Exceptions Thrown**
 1. [System.Text.Json.JsonException](https://docs.microsoft.com/en-us/dotnet/api/system.text.json.jsonexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
 2. [System.NotSupportedException](https://docs.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=netcore-3.1) - Thrown when downloaded data cannot be parsed.
+3. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when district cache is empty
 
 
 **Example**
