@@ -357,7 +357,7 @@ System.Collections.Generic.ReadOnlyCollection&lt;District&gt;
 
 1. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when cache is empty or null
 
-2. [TNCovidBedApi.FileCacheException]() - thrown when cache file cannot be processed or no valid permission to open file.
+2. [TNCovidBedApi.FileCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#filecacheexception) - Thrown when cache file cannot be processed or no valid permission to open file.
 
 **Example**
 
@@ -378,7 +378,7 @@ System.Collections.Generic.ReadOnlyCollection&lt;Hospital&gt;
 
 1. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when cache is empty or null
 
-2. [TNCovidBedApi.FileCacheException]() - thrown when cache file cannot be processed or no valid permission to open file.
+2. [TNCovidBedApi.FileCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#filecacheexception) - Thrown when cache file cannot be processed or no valid permission to open file.
 
 **Example**
 
