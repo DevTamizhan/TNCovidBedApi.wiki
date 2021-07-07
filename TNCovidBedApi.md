@@ -34,10 +34,10 @@ The service class to access all the operations both on District API and Bed Deta
 | 7 | [GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailscacherequestheader-header-bedstatus-o2availability-bedstatus-icuavailability-bedstatus-normalbedavailability) | Gets all the bed detail of each hospital from the cached data that matches the Request header as well as with the bed status. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
 | 8 | [FindHospitalsNearby(PointF location, float distance)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#findhospitalsnearbypointf-location-float-distance) | Gets all the district objects from the cached data that are nearby a location. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
 | 9 | [GetLogData()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getlogdata) | Returns the read only file stream of the log data | FileStream |
-| 10 | [DeleteHospitalFileCache()]() | Deletes the hospital cache file | bool |
-| 11 | [DeleteDistrictFileCache()]() | Deletes the district cache file | bool |
-| 12 | [GetCachedDistrictsFromFile()]() | Reads the district cache file and returns the districts | ReadOnlyCollection&lt;District&gt; |
-| 13 | [GetCachedHospitalsFromFile()]() | Reads the hospitalCache file and return the hospitals from it | ReadOnlyCollection&lt;Hospital&gt; |
+| 10 | [DeleteHospitalCacheFile()]() | Deletes the hospital cache file | bool |
+| 11 | [DeleteDistrictCacheFile()]() | Deletes the district cache file | bool |
+| 12 | [GetAllDistrictsCacheFromFile()]() | Reads the district cache file and returns the districts | ReadOnlyCollection&lt;District&gt; |
+| 13 | [GetBedDetailsCacheFromFile()]() | Reads the hospitalCache file and return the hospitals from it | ReadOnlyCollection&lt;Hospital&gt; |
 
 #### Properties
 | S.No | Name | Description | Return Type |
