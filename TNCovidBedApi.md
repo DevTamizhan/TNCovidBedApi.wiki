@@ -36,7 +36,7 @@ The service class to access all the operations both on District API and Bed Deta
 | 9 | [GetLogData()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getlogdata) | Returns the read only file stream of the log data | FileStream |
 | 10 | [DeleteHospitalCacheFile()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#deletehospitalcachefile) | Deletes the hospital cache file | bool |
 | 11 | [DeleteDistrictCacheFile()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#deletedistrictcachefile) | Deletes the district cache file | bool |
-| 12 | [GetAllDistrictsCacheFromFile(https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getalldistrictscachefromfile)]() | Reads the district cache file and returns the districts | ReadOnlyCollection&lt;District&gt; |
+| 12 | [GetAllDistrictsCacheFromFile()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getalldistrictscachefromfile) | Reads the district cache file and returns the districts | ReadOnlyCollection&lt;District&gt; |
 | 13 | [GetBedDetailsCacheFromFile()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailscachefromfile) | Reads the hospitalCache file and return the hospitals from it | ReadOnlyCollection&lt;Hospital&gt; |
 
 #### Properties
