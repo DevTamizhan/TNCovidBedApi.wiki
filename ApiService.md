@@ -44,6 +44,10 @@ Gets the List of DistrictEnum that contains all the possible values of DistrictE
 
 System.Collections.Generic.List&lt;[DistrictEnum](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi.Models#districtenum)&gt;
 
+**Example**
+
+var districtEnums = service.AllDistricts;
+
 
 #### IsDistrictCacheFileAvailable
 Returns whether district cache file is available or not
@@ -54,6 +58,10 @@ Returns whether district cache file is available or not
 
 bool
 
+**Example**
+
+bool isdistrictCacheAvailable = service.IsDistrictCacheFileAvailable;
+
 
 #### IsHospitalCacheFileAvailable
 Returns whether hospital cache file is available or not
@@ -63,6 +71,10 @@ Returns whether hospital cache file is available or not
 **Return Type**
 
 bool
+
+**Example**
+
+bool isHospitalCacheFileAvailable = service.IsHospitalCacheFileAvailable;
 
 ***
 
