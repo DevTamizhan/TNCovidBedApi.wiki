@@ -10,7 +10,7 @@ The service class to access all the operations both on District API and Bed Deta
 #### Constructor
 | S.No | Signature |
 | ---- | --------- |
-| 1 | [ApiService(bool writeToFile)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#apiservice-1) |
+| 1 | [ApiService(bool writeToFile)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#apiservicebool-writetofile) |
 
 #### Events
 | S.No | Name | Description |
@@ -34,15 +34,17 @@ The service class to access all the operations both on District API and Bed Deta
 | 7 | [GetBedDetailsCache(RequestHeader header, BedStatus o2Availability, BedStatus icuAvailability, BedStatus normalBedAvailability)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailscacherequestheader-header-bedstatus-o2availability-bedstatus-icuavailability-bedstatus-normalbedavailability) | Gets all the bed detail of each hospital from the cached data that matches the Request header as well as with the bed status. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
 | 8 | [FindHospitalsNearby(PointF location, float distance)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#findhospitalsnearbypointf-location-float-distance) | Gets all the district objects from the cached data that are nearby a location. May or may not contain all possible hospitals | ReadOnlyCollection&lt;Hospital&gt; |
 | 9 | [GetLogData()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getlogdata) | Returns the read only file stream of the log data | FileStream |
-| 10 | [DeleteHospitalCacheFile()]() | Deletes the hospital cache file | bool |
-| 11 | [DeleteDistrictCacheFile()]() | Deletes the district cache file | bool |
-| 12 | [GetAllDistrictsCacheFromFile()]() | Reads the district cache file and returns the districts | ReadOnlyCollection&lt;District&gt; |
-| 13 | [GetBedDetailsCacheFromFile()]() | Reads the hospitalCache file and return the hospitals from it | ReadOnlyCollection&lt;Hospital&gt; |
+| 10 | [DeleteHospitalCacheFile()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#deletehospitalcachefile) | Deletes the hospital cache file | bool |
+| 11 | [DeleteDistrictCacheFile()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#deletedistrictcachefile) | Deletes the district cache file | bool |
+| 12 | [GetAllDistrictsCacheFromFile(https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getalldistrictscachefromfile)]() | Reads the district cache file and returns the districts | ReadOnlyCollection&lt;District&gt; |
+| 13 | [GetBedDetailsCacheFromFile()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#getbeddetailscachefromfile) | Reads the hospitalCache file and return the hospitals from it | ReadOnlyCollection&lt;Hospital&gt; |
 
 #### Properties
 | S.No | Name | Description | Return Type |
 | ---- | ---- | ----------- | ----------- |
 | 1 | [AllDistricts](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#alldistricts) | List of all districts as DistrictEnum | List&lt;DistrictEnum&gt; |
+| 2 | [IsDistrictCacheFileAvailable](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#isdistrictcachefileavailable) | Returns whether district cache file is available or not | bool |
+| 3 | [IsHospitalCacheFileAvailable](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#ishospitalcachefileavailable) | Returns whether hospital cache file is available or not | bool |
 
 ***
 
