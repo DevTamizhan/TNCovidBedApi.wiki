@@ -10,7 +10,7 @@ The service class to access all the operations both on District API and Bed Deta
 #### Constructor
 | S.No | Signature |
 | ---- | --------- |
-| 1 | [ApiService()](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#apiservice-1) |
+| 1 | [ApiService(bool writeToFile)](https://github.com/DevTamizhan/TNCovidBedApi/wiki/ApiService#apiservice-1) |
 
 #### Events
 | S.No | Name | Description |
