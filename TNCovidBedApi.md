@@ -119,3 +119,14 @@ Exception thrown when cache is empty or null
 | 1 | NoCacheException() |
 | 2 | NoCacheException(string message) |
 | 3 | NoCacheException(string message, Exception innerException) |
+
+***
+
+### FileCacheException
+Exception thrown when cache file cannot be processed or no valid permission to open file.
+#### Constructor
+| S.No | Signature |
+| ---- | --------- |
+| 1 | FileCacheException() |
+| 2 | FileCacheException(string message) |
+| 3 | FileCacheException(string message, Exception innerException) |
