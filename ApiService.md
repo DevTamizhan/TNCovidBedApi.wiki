@@ -275,3 +275,80 @@ Can be used outside with System.IO.StreamReader or any other classes to reterive
 **Example**
 
     string fileContent = new StreamReader(service.GetLogData).ReadToEnd();
+
+
+
+#### DeleteHospitalCacheFile()
+Deletes the hospital cache file
+
+    public bool DeleteHospitalCacheFile()
+
+**Return Type**
+
+bool
+
+If File is deleted, returns true or else false
+
+**Example**
+
+service.DeleteHospitalCacheFile()
+
+
+
+#### DeleteDistrictCacheFile()
+Deletes the district cache file
+
+    public bool DeleteDistrictCacheFile()
+
+**Return Type**
+
+bool
+
+If File is deleted, returns true or else false
+
+**Example**
+
+service.DeleteDistrictCacheFile()
+
+
+
+#### GetAllDistrictsCacheFromFile()
+Reads the district cache file and returns the districts from it
+
+    public ReadOnlyCollection<District> GetAllDistrictsCacheFromFile()
+
+**Return Type**
+
+System.Collections.Generic.ReadOnlyCollection&lt;District&gt;
+
+**Exceptions Thrown**
+
+1. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when cache is empty or null
+
+2. [TNCovidBedApi.FileCacheException]() - thrown when cache file cannot be processed or no valid permission to open file.
+
+**Example**
+
+    var districtCache = service.GetAllDistrictsCacheFromFile();
+
+
+
+#### GetBedDetailsCacheFromFile()
+Reads the hospital cache file and returns hospital details from it
+
+    public ReadOnlyCollection<Hospital> GetBedDetailsCacheFromFile()
+
+**Return Type**
+
+System.Collections.Generic.ReadOnlyCollection&lt;Hospital&gt;
+
+**Exceptions Thrown**
+
+1. [TNCovidBedApi.NoCacheException](https://github.com/DevTamizhan/TNCovidBedApi/wiki/TNCovidBedApi#nocacheexception) - Thrown when cache is empty or null
+
+2. [TNCovidBedApi.FileCacheException]() - thrown when cache file cannot be processed or no valid permission to open file.
+
+**Example**
+
+    var hospitals = service.GetBedDetailsCacheFromFile();
+
