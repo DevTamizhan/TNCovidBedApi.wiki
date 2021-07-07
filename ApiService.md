@@ -5,10 +5,12 @@ The service class to access all the operations both on District API and Bed Deta
 This also allows to access data from cache storage and generates a log file about the operations.
 
 ### Constructor
-#### ApiService()
-Creates the instance of ApiService
+#### ApiService(bool writeToFile)
+Creates the instance of ApiService. If writeToFile is true, cache file will be created or updated if old one exists. 
 
-    public ApiService()
+If writeTofile is false, cache file is not created if not exists, or updated if exists 
+
+    public ApiService(bool writeToFile = true)
 
 ***
 
